@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Guess My Number</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+       
+        body{
+            margin:0;
+            font-family: Arial, Helvetica, sans-serif;
+           background: linear-gradient(135deg, #021f10, #02351b);
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            height:100vh;
+        }
+        
+
+
+
+    
+
+        .start-container{
+            width:90%;
+            max-width:215px;
+            background: rgba(0,0,0,0.8);
+            padding:25px 20px;
+            border-radius:18px;
+            text-align:center;
+            box-shadow:0 0 20px rgba(0, 255, 149, 0.712);
+            
+        }
+
+        h1{
+            color:white;
+            margin-bottom:20px;
+            font-size: 24px;
+        }
+
+        input{
+            width:100%;
+            padding:12px;
+            border-radius:10px;
+            border:none;
+            font-size:16px;
+            margin-top:10px;
+            box-sizing:border-box;
+        }
+
+        button{
+            width:100%;
+            padding:12px;
+            margin-top:15px;
+            border-radius:10px;
+            border:none;
+            font-size:16px;
+            font-weight:600;
+            background:linear-gradient(135deg,#00ff9c,#00c46a);
+            cursor:pointer;
+        }
+    </style>
+</head>
+
+<body>
+ 
+<div class="start-container">
+    <h1>Guess My Number 🎯</h1>
+
+    <input type="text" id="playerName" placeholder="Enter your name">
+
+    <button type="button" onclick="startGame()">Start Game</button>
+    <div class="status"></div>
+</div>
+
+<script>
+    function startGame(){
+        const name = document.getElementById("playerName").value;
+        
+        if(name.trim() === " "){
+            document.querySelector(".status").innerText = "Enter your name first";
+           
+        
+        return;
+    }
+   
+    localStorage.setItem("playerName", name);
+    window.location.href = "game.html";
+
+    
+    }
+</script>
+
+</body>
+</html>
